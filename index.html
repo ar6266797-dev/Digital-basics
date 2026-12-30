@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Basics Lab Helper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top-bar">
+      <h1>Digital Basics</h1>
+      <p>Number conversions with steps and 74xx logic gate tester</p>
+    </header>
+
+    <div class="tab-row">
+      <button class="tab-btn active" data-target="converter">Number Converter</button>
+      <button class="tab-btn" data-target="gates">Logic Gates</button>
+    </div>
+
+    <!-- Number System Converter -->
+    <section id="converter" class="panel active">
+      <h2>Number System Converter</h2>
+
+      <div class="row">
+        <label class="field">
+          Enter Number (integer)
+          <input type="text" id="numInput" value="11010" placeholder="e.g. 1011 or 2F">
+        </label>
+      </div>
+
+      <div class="row two-col">
+        <label class="field">
+          From Base
+          <select id="fromBase">
+            <option value="2" selected>Binary (2)</option>
+            <option value="8">Octal (8)</option>
+            <option value="10">Decimal (10)</option>
+            <option value="16">Hexadecimal (16)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          To Base
+          <select id="toBase">
+            <option value="2">Binary (2)</option>
+            <option value="8">Octal (8)</option>
+            <option value="10" selected>Decimal (10)</option>
+            <option value="16">Hexadecimal (16)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="main-btn">Convert</button>
+        <button id="swapBtn" class="plain-btn">Swap Bases</button>
+      </div>
+
+      <p id="convError" class="error-msg"></p>
+
+      <div class="result-strip">
+        <span class="small-label">Result</span>
+        <div id="convResult" class="result-val">-</div>
+      </div>
+
+      <div id="allBases" class="summary-grid">
+        <div><span>BIN</span><strong id="outBin">-</strong></div>
+        <div><span>OCT</span><strong id="outOct">-</strong></div>
+        <div><span>DEC</span><strong id="outDec">-</strong></div>
+        <div><span>HEX</span><strong id="outHex">-</strong></div>
+      </div>
+
+      <h3>Rough Work / Steps</h3>
+      <pre id="convSteps" class="steps-box"></pre>
+    </section>
+
+    <!-- Logic Gate Tester -->
+    <section id="gates" class="panel">
+      <h2>Logic Gate Tester</h2>
+
+      <div class="row">
+        <label class="field">
+          Select Gate
+          <select id="gateSelect">
+            <option value="AND">AND Gate</option>
+            <option value="OR">OR Gate</option>
+            <option value="NOT">NOT Gate</option>
+            <option value="NAND">NAND Gate</option>
+            <option value="NOR">NOR Gate</option>
+            <option value="XOR">XOR Gate</option>
+            <option value="XNOR">XNOR Gate</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="gate-meta">
+        <div><span class="small-label">Boolean Expression</span><div id="gateExpr" class="mono-text">Y = A . B</div></div>
+        <div><span class="small-label">Lab IC</span><div id="gateIC" class="mono-text">IC 7408</div></div>
+      </div>
+      <p id="gateDesc" class="note-text"></p>
+
+      <div class="sim-box">
+        <div class="switches">
+          <div class="switch-wrap">
+            <span class="small-label">Input A</span>
+            <button id="btnA" class="switch-btn">A = 0</button>
+          </div>
+          <div class="switch-wrap" id="wrapB">
+            <span class="small-label">Input B</span>
+            <button id="btnB" class="switch-btn">B = 0</button>
+          </div>
+        </div>
+
+        <div class="output-wrap">
+          <div id="led" class="led"></div>
+          <div id="outLabel" class="mono-text">Y = 0 (LOW)</div>
+        </div>
+      </div>
+
+      <h3>Truth Table</h3>
+      <table class="truth-table">
+        <thead id="ttHead"></thead>
+        <tbody id="ttBody"></tbody>
+      </table>
+    </section>
+
+    <footer class="bottom-bar">
+      Made for 1st year B.Tech ECE practice | Akshay
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
